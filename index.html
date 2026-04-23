@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리얼로펌 12편 | 나도 개인회생 될까? — 탈락 기준 6가지로 바로 확인하세요</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
+:root {
+  --primary:#0f2544; --accent:#d94f2b; --accent2:#f0a500;
+  --bg:#f2ede6; --card:#ffffff; --text:#1a1a2e;
+  --muted:#6b7280; --border:#ddd6cc; --green:#1a5c3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+.top-header{background:var(--primary);color:#fff;padding:24px 48px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--accent);}
+.th-left .brand-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.th-left .brand{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.6;}
+.th-left h1{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;line-height:1.45;}
+.th-left .meta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.th-left .meta span{font-size:13px;font-weight:600;color:#1a1a2e;background:#f0e8d8;padding:5px 14px;border-radius:20px;letter-spacing:.3px;}
+.ep-badge{background:var(--accent);color:#fff;font-size:32px;font-weight:900;width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Noto Serif KR',serif;}
+.tab-nav{background:var(--primary);display:flex;padding:0 48px;gap:2px;border-bottom:1px solid rgba(255,255,255,.12);}
+.tab-btn{padding:13px 22px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;font-family:'Noto Sans KR',sans-serif;border-bottom:3px solid transparent;transition:all .2s;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent2);}
+.tab-btn:hover{color:rgba(255,255,255,.85);}
+.section{display:none;padding:36px 48px 80px;max-width:1140px;margin:0 auto;}
+.section.active{display:block;}
+.sec-title{font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.plan-card{background:var(--card);border-radius:12px;padding:24px 26px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.plan-card.full{grid-column:1/-1;}
+.card-label{font-size:15px;letter-spacing:.5px;color:var(--primary);font-weight:800;margin-bottom:14px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4;}
+.plan-card p{font-size:15px;line-height:1.85;color:#444;}
+.plan-card ul{list-style:none;}
+.plan-card ul li{font-size:15px;line-height:1.9;color:#444;padding-left:20px;position:relative;}
+.plan-card ul li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:12px;top:5px;}
+.divider{height:1px;background:var(--border);margin:28px 0;}
+.series-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:14px;}
+.series-cell{padding:16px 18px;border-right:1px solid var(--border);}
+.series-cell:last-child{border-right:none;}
+.series-cell.current{background:var(--primary);}
+.wk{font-size:14px;color:#1b5e20;font-weight:800;text-align:center;margin-bottom:6px;}
+.series-cell.current .wk{color:rgba(255,255,255,.85);}
+.wtitle{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.series-cell.current .wtitle{color:#fff;}
+.wsub{font-size:14px;color:var(--muted);}
+.series-cell.current .wsub{color:rgba(255,255,255,.7);}
+.comp-wrap{overflow-x:auto;margin-top:14px;}
+.comp-table{width:100%;border-collapse:collapse;font-size:15px;min-width:700px;}
+.comp-table th{background:var(--primary);color:#fff;padding:12px 14px;text-align:center;font-size:13px;letter-spacing:1px;font-weight:700;}
+.comp-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.7;}
+.comp-table tr:nth-child(even) td{background:#faf8f4;}
+.row-label{font-weight:700;color:var(--primary);font-size:14px;}
+.views{font-weight:900;color:var(--accent);}
+.insight-box{background:#fff8ee;border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;padding:16px 20px;margin-top:14px;font-size:15px;line-height:1.85;color:#444;}
+.insight-box strong{color:var(--primary);}
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:14px;}
+.st-card{padding:20px;border-radius:10px;}
+.st-card.take{background:#e8f4ea;border-top:3px solid #2e7d52;}
+.st-card.diff{background:#fef0e8;border-top:3px solid var(--accent);}
+.st-card.pos{background:#e8edf8;border-top:3px solid var(--primary);}
+.st-card h5{font-size:14px;letter-spacing:.5px;margin-bottom:12px;font-weight:800;}
+.st-card.take h5{color:#2e7d52;} .st-card.diff h5{color:var(--accent);} .st-card.pos h5{color:var(--primary);}
+.st-card ul{list-style:none;}
+.st-card ul li{font-size:15px;line-height:1.8;color:#444;padding-left:16px;position:relative;}
+.st-card ul li::before{content:'·';position:absolute;left:0;font-weight:900;}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+.ins-card{background:var(--card);border-radius:10px;padding:20px 22px;border:1px solid var(--border);}
+.ins-card h5{font-size:15px;font-weight:800;color:var(--primary);margin-bottom:12px;}
+.ins-card ul{list-style:none;}
+.ins-card ul li{font-size:15px;line-height:1.8;color:#444;padding-left:18px;position:relative;}
+.ins-card ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:12px;}
+.slide-controls{background:var(--card);border-radius:12px;padding:16px 24px;margin-bottom:24px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.sc-left{display:flex;flex-direction:column;gap:4px;}
+.sc-counter{font-size:13px;color:var(--muted);}
+.sc-counter strong{font-size:22px;color:var(--primary);font-weight:900;}
+.sc-part{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;}
+.sc-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.sc-dot{width:9px;height:9px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .2s;}
+.sc-dot.active{background:var(--accent);transform:scale(1.5);}
+.sc-nav{display:flex;gap:8px;}
+.sc-btn{padding:9px 24px;border-radius:8px;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;transition:all .2s;}
+.sc-btn.prev{background:var(--bg);color:var(--primary);border:1px solid var(--border);}
+.sc-btn.next{background:var(--accent);color:#fff;}
+.sc-btn:hover{opacity:.85;}
+.sc-btn:disabled{opacity:.3;cursor:not-allowed;}
+.slide{display:none;animation:fadeUp .25s ease;}
+.slide.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.slide-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 32px rgba(0,0,0,.12);border:1px solid var(--border);}
+.s-head{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+.s-head.intro{background:#0f2544;}
+.s-head.body{background:#1a3a5c;}
+.s-head.body2{background:#4a148c;}
+.s-head.body3{background:#1b4d1b;}
+.s-head.warn{background:#7f1900;}
+.s-head.close{background:#3d1f5e;}
+.s-head-left{display:flex;align-items:center;gap:16px;}
+.s-num{font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);}
+.s-part-tag{font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:4px 14px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;}
+.s-head-title{font-family:'Noto Serif KR',serif;font-size:20px;color:#fff;font-weight:700;background:rgba(255,255,255,.12);padding:6px 18px;border-radius:8px;letter-spacing:.3px;border-left:3px solid var(--accent2);}
+.s-time{font-size:13px;color:rgba(255,255,255,.5);}
+.s-body{display:grid;grid-template-columns:1fr 2.2fr 1fr;min-height:340px;}
+.s-col{padding:28px 26px;}
+.s-col+.s-col{border-left:1px solid var(--border);}
+.col-q{background:#fafaf8;} .col-a{background:#ffffff;} .col-sub{background:#faf8f4;}
+.col-label{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+.q-text{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;color:var(--primary);line-height:1.55;word-break:keep-all;}
+.a-text{font-size:16px;line-height:1.95;color:#222;word-break:keep-all;}
+.a-text strong{color:var(--primary);font-weight:700;}
+.a-text .hl{color:var(--accent);font-weight:700;}
+.a-text .danger{color:#c62828;font-weight:700;}
+.a-text .good{color:var(--green);font-weight:700;}
+.a-text .pt-box{background:#f0f4ff;border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .warn-box{background:#fff3e0;border-left:3px solid #e65100;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .danger-box{background:#ffebee;border-left:3px solid #c62828;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .good-box{background:#e8f5e9;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .cmp-row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;}
+.a-text .ci{flex:1;min-width:120px;padding:13px 15px;border-radius:8px;font-size:14.5px;line-height:1.65;}
+.a-text .ci.blue{background:#e8edf8;color:#1a2d5a;border-top:2px solid #1a2d5a;}
+.a-text .ci.red{background:#fdeaea;color:#a32020;border-top:2px solid var(--accent);}
+.a-text .ci.orange{background:#fff3e0;color:#bf360c;border-top:2px solid #e65100;}
+.a-text .ci.green{background:#e8f5e9;color:#1a5c3a;border-top:2px solid var(--green);}
+.ci-lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:5px;}
+.ci-val{font-size:15px;font-weight:700;line-height:1.5;}
+.sub-tag{display:inline-block;background:var(--primary);color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:8px;margin-bottom:12px;line-height:1.4;word-break:keep-all;}
+.sub-tag.red{background:#c62828;} .sub-tag.orange{background:#e65100;} .sub-tag.green{background:var(--green);}
+.kw-list{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.kw-item{font-size:14px;padding:7px 12px;border-radius:6px;background:#f0f4ff;color:var(--primary);font-weight:500;}
+.kw-item.red{background:#ffebee;color:#c62828;} .kw-item.orange{background:#fff3e0;color:#e65100;} .kw-item.green{background:#e8f5e9;color:#1a5c3a;}
+.sub-note{font-size:14px;color:var(--muted);line-height:1.75;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;}
+.s-foot{background:#f9f7f4;border-top:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;}
+.s-foot .timing{font-size:13px;color:var(--muted);}
+.s-foot .tip{font-size:13.5px;color:var(--accent);font-weight:700;background:#fff3ee;padding:5px 14px;border-radius:20px;}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.sum-card{background:var(--card);border-radius:12px;padding:22px;border:1px solid var(--border);border-top:3px solid var(--accent);}
+.sum-lbl{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.5px;}
+.sum-val{font-size:24px;font-weight:900;color:var(--primary);}
+.sum-sub{font-size:14px;color:#555;margin-top:6px;font-weight:500;}
+.code-block{background:#1a1a2e;border-radius:12px;padding:24px;color:#e8e8f0;font-family:monospace;font-size:13px;line-height:1.8;overflow-x:auto;margin-top:20px;}
+.ht{color:#79c0ff;} .ha{color:#d2a8ff;} .hv{color:#a5d6ff;} .hc{color:#8b949e;}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div class="th-left">
+    <div class="brand-row">
+      <div style="background:#fff;border:none;padding:2px;width:52px;height:52px;border-radius:8px;flex-shrink:0;"><img src="data:image/jpeg;base64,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" alt="리얼로펌 로고" style="width:100%;height:100%;object-fit:contain;border-radius:6px;"></div>
+      <div class="brand">리얼로펌 유튜브 원고 시스템</div>
+    </div>
+    <h1>나도 개인회생 될까? — 탈락 기준 6가지로<br>바로 확인하세요</h1>
+    <div class="meta">
+      <span>📅 2026. 04</span><span>🎬 제12편</span><span>⏱ 7~8분</span>
+      <span>📁 개인회생·파산 시리즈</span><span>🎯 자가진단형 + 전환형</span>
+    </div>
+  </div>
+  <div class="ep-badge">12</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('plan',this)">📄 기획서</button>
+  <button class="tab-btn" onclick="showTab('html',this)">🔖 제목 · 구성 · SEO · 키워드</button>
+  <button class="tab-btn" onclick="showTab('script',this)">📺 대본 슬라이드</button>
+</div>
+
+
+<!-- ===== 기획서 ===== -->
+<div class="section active" id="section-plan">
+
+  <div class="sec-title">STEP 1 · 4주 시리즈 기획 — 개인회생·파산 의사결정 시리즈</div>
+  <div class="plan-card full">
+    <div class="series-row">
+      <div class="series-cell"><div class="wk">10편 (완료)</div><div class="wtitle">대구회생법원</div><div class="wsub">10편</div></div>
+      <div class="series-cell"><div class="wk">11편 (완료)</div><div class="wtitle">개인회생 vs 신용회복 완벽 비교</div><div class="wsub">11편 · 비교 선택형</div></div>
+      <div class="series-cell"><div class="wk">12편 (완료)</div><div class="wtitle">지급명령 무시하면 그대로 확정됩니다</div><div class="wsub">12편 · 공포형 + 즉시 행동</div></div>
+      <div class="series-cell current"><div class="wk">이번 ← 현재</div><div class="wtitle">나도 개인회생 될까? 탈락 기준 6가지</div><div class="wsub">13편 · 자가진단 + 전환형</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:15px;color:var(--muted);">흐름: "대구회생법원" → "회생 vs 신용회복" → "지급명령 대응" → <strong style="color:var(--accent);">"나는 해당되냐? (이번)"</strong></p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 2 · 제작 배경</div>
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="card-label">왜 지금 이 주제인가</div>
+      <ul>
+        <li>개인회생 검색 1위 연관 질문: "나도 가능한가요?" — 상담 전 단계에서 가장 많이 나오는 불안</li>
+        <li>경쟁 채널 분석 결과 "신청 자격" 주제가 1만~6만 조회 안정적 수요 확인</li>
+        <li>메이트원 1,810회(2026.04.20 최신) — 제목 약하지만 내용 강함 → 리얼 버전으로 흡수 가능</li>
+        <li>8·9·10·11편 후 자연스러운 다음 질문 = "그래서 나는 되는 거야?"</li>
+        <li>퍼널 구조상 가장 상담 전환율 높은 자가진단 콘텐츠 유형</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="card-label">타겟 시청자</div>
+      <ul>
+        <li>"개인회생 신청자격" "개인회생 되나요" 검색하는 분 — 결정 직전 단계</li>
+        <li>상담 망설이는 분 — "괜히 갔다가 안 된다고 하면 어떡하지" 불안</li>
+        <li>연체 시작 30~90일, 압박은 받고 있지만 아직 행동 전</li>
+        <li>10·11편 시청 후 "나는 해당되나?" 확인하러 온 구독자</li>
+        <li>자영업자, 일용직, 프리랜서 — "나 같은 사람도 되나?" 의문</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 3 · 경쟁 영상 분석표</div>
+  <div class="plan-card full">
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>항목</th><th>① 메이트원<br>(1,810회·2026.04)</th><th>② 김민수 변호사<br>(19,829회)</th><th>③ 김민성 변호사<br>(10,127회)</th><th>④ 김영룡 법무사<br>(5,986회)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-label">채널명</td><td>메이트원</td><td>기사회생TV (김민수)</td><td>회생의 고수 (김민성)</td><td>회생파산TV (김영룡)</td></tr>
+          <tr><td class="row-label">영상 제목</td><td>개인회생 나도 될까? 5가지 판단 기준</td><td>개인회생신청자격 3분만에 알려드립니다</td><td>개인회생 1분 자가진단: 나도 가능할까?</td><td>개인회생 신청자격 4가지만 알면 모두 가능합니다!</td></tr>
+          <tr><td class="row-label">조회수</td><td class="views">1,810회</td><td class="views">19,829회</td><td class="views">10,127회</td><td class="views">5,986회</td></tr>
+          <tr><td class="row-label">핵심 구조</td><td>5가지 판단 기준 설명형</td><td>4가지 핵심 요건 정리</td><td>"안 되는 경우부터 제거" 역발상</td><td>"하나라도 안 되면 불가" 기준 제시</td></tr>
+          <tr><td class="row-label">강점</td><td>최신(2026.04). 구체적 수치(생계비 154만 등). 5가지 기준 순서 논리적.</td><td>법 조문 근거 있음. 3분 완결 구조. "면책 5년 제한" 등 실무 디테일 강함.</td><td>임팩트 있는 오프닝("알바됩니까? 돼요"). 안 되는 경우 역방향 구조. 솔직한 톤.</td><td>청산가치 설명이 명확. 변제금 산정까지 연결. "안 되는 이유 4가지"로 정리.</td></tr>
+          <tr><td class="row-label">약점</td><td>제목 약함. 훅 없음. 상담 유도 CTA 없음.</td><td>케이스 예시 없음. 자가진단 구조 아님.</td><td>내용 빠름 — 초심자 따라가기 어려움. CTA 약함.</td><td>청산가치 설명 어렵게 느껴짐. 구어체 부족.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight-box"><strong>📊 핵심 인사이트:</strong> 4개 영상 모두 "조건 설명"에 그칩니다. 리얼 12편의 차별화 포인트 — <strong>"탈락 기준부터 제거 → 자가진단 체크리스트 → 상담 연결"</strong>의 3단 완결 구조. 김민성의 역방향 구조 + 메이트원의 생계비 수치 + 김영룡의 청산가치 설명을 리얼 스타일로 재설계.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 4 · 우리 채널 전략</div>
+  <div class="plan-card full">
+    <div class="strategy-grid">
+      <div class="st-card take">
+        <h5>✅ 가져갈 것</h5>
+        <ul>
+          <li>김민성 — 역방향 구조 ("안 되는 경우부터")</li>
+          <li>메이트원 — 구체적 생계비 수치 (154만, 250만, 320만)</li>
+          <li>김영룡 — 청산가치·변제금 연결 설명</li>
+          <li>김민수 — 면책 5년 제한, 채무 한도 10억/15억 실무 디테일</li>
+          <li>김민성 — 임팩트 오프닝 방식 ("알바됩니까? 됩니다")</li>
+        </ul>
+      </div>
+      <div class="st-card diff">
+        <h5>🔥 차별화할 것</h5>
+        <ul>
+          <li>경쟁사: 조건 설명 → 우리: <strong>탈락 기준부터 제거</strong></li>
+          <li>"6가지 중 하나라도 안 되면 어렵다" 역설적 구조</li>
+          <li>자가진단 체크리스트 시각화 (화면)</li>
+          <li>자영업자·프리랜서·일용직 직접 언급 — "다 됩니다"</li>
+          <li>상담 망설임 공감 → "괜히 갔다가" 불안 해소로 마무리</li>
+        </ul>
+      </div>
+      <div class="st-card pos">
+        <h5>🎯 포지셔닝</h5>
+        <ul>
+          <li><strong>"자가진단으로 즉시 확인, 그 다음은 상담"</strong></li>
+          <li>안 된다고 겁주는 채널이 아닌, 된다고 확인해 주는 채널</li>
+          <li>부산 리얼 케이스 — "제가 상담해보면..."</li>
+          <li>법 설명이 아닌 "내 이야기"로 전환하는 구조</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 5 · 참고 영상 스크립트 분석 & 인사이트</div>
+  <div class="plan-card full">
+    <div class="insight-grid">
+      <div class="ins-card">
+        <h5>🔥 조회수 터지는 구조 패턴</h5>
+        <ul>
+          <li>오프닝: 공감형 질문 → "나 얘기인가?" 즉각 유도</li>
+          <li>김민성 방식: "안 되는 경우 말할게요" → 역방향 신뢰</li>
+          <li>구체적 숫자: 154만·250만·320만 생계비 → 내 상황 대입</li>
+          <li>자영업자·알바 직접 언급 → "나도 포함" 확인 효과</li>
+          <li>마무리: 체크리스트 → 상담 자연스러운 연결</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>💬 시청자 반응 좋은 표현 추출</h5>
+        <ul>
+          <li>"알바됩니까? 돼요. 쿠팡됩니까? 돼요. 다 됩니다" (김민성)</li>
+          <li>"소득이 크냐 작냐가 아니라, 계속 반복적으로 있는가" (메이트원)</li>
+          <li>"재산보다 빚이 많다 = 팔아도 못 갚는다" (김민수)</li>
+          <li>"이건 되냐 안 되냐 문제, 얼마를 갚느냐 문제와 다르다" (김민성)</li>
+          <li>"면책 5년 안 됐으면 재신청 안 됩니다 — 꼭 확인하세요" (김민수)</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>📌 우리 채널 적용 인사이트</h5>
+        <ul>
+          <li>오프닝: "개인회생 망설이는 분들 보세요" → 즉각 타겟 확정</li>
+          <li>생계비 수치 표로 시각화: 1인 154만 / 2인 250만 / 3인 320만</li>
+          <li>6가지 기준 = "탈락 기준"으로 프레임 전환</li>
+          <li>"제가 직접 상담해보면..." 케이스 삽입 — 신뢰 극대화</li>
+          <li>마무리: "여기 해당 안 된다면? 지금 바로 상담 가능합니다"</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>⚠️ 절대 하면 안 되는 것</h5>
+        <ul>
+          <li>법 조문 직접 인용 — "채무자 회생법 제...조"로 시작 금지</li>
+          <li>복잡한 청산가치 공식 → 쉬운 말로 반드시 풀기</li>
+          <li>"안 된다" 위주 마무리 → 반드시 "된다면 이렇게"로 전환</li>
+          <li>CTA 없이 조건만 설명하고 끝내기</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== 대본 ===== -->
+<div class="section" id="section-script">
+  <div class="slide-controls">
+    <div class="sc-left">
+      <div class="sc-counter">슬라이드 <strong id="cur-num">1</strong> / 9</div>
+      <div class="sc-part" id="cur-part">인트로</div>
+    </div>
+    <div class="sc-dots" id="dot-container"></div>
+    <div class="sc-nav">
+      <button class="sc-btn prev" id="btn-prev" onclick="moveSlide(-1)" disabled>◀ 이전</button>
+      <button class="sc-btn next" id="btn-next" onclick="moveSlide(1)">다음 ▶</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <div class="slide active" data-part="인트로 1 — 공감 훅">
+    <div class="slide-card">
+      <div class="s-head intro">
+        <div class="s-head-left"><span class="s-num">SLIDE 01</span><span class="s-part-tag">인트로</span><span class="s-head-title">훅 — 상담 망설이는 분들께</span></div>
+        <span class="s-time">0:00 ~ 0:40</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"변호사님, 오늘은 어떤 분들을 위한 영상인가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            지금 빚 때문에 너무 힘드신데,<br>
+            막상 개인회생 상담을 받으러 가기가 망설여지시는 분들 계시죠?<br><br>
+            <span class="hl">"괜히 갔다가 안 된다고 하면 어떡하지?"</span><br>
+            <span class="hl">"나 같은 상황에서 개인회생이 되기는 하는 건가?"</span><br><br>
+            오늘 영상은 이런 분들을 위한 겁니다.<br><br>
+            <strong>개인회생이 안 되는 6가지 탈락 기준을 먼저 보여드릴게요.</strong><br>
+            이 기준을 보시면서 본인이 해당되는지 직접 체크해 보세요.<br><br>
+            6가지 중에서 해당 사항이 없다면 —<br>
+            <span class="good">그분은 개인회생 가능성이 충분합니다.</span>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">탈락 기준 6가지</div>
+          <div class="kw-list">
+            <div class="kw-item">상담 망설임 공감</div>
+            <div class="kw-item green">해당 없으면 가능</div>
+            <div class="kw-item">지금 바로 자가진단</div>
+          </div>
+          <div class="sub-note">✎ "탈락 기준 먼저" = 역방향 구조 → 신뢰 즉각 확보<br>✎ 카메라: 정면, 따뜻하게</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 40초</span><span class="tip">🎬 공감 먼저 — 부드럽고 안심시키는 톤으로</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" data-part="인트로 2 — 개인회생 한 줄 정의">
+    <div class="slide-card">
+      <div class="s-head intro">
+        <div class="s-head-left"><span class="s-num">SLIDE 02</span><span class="s-part-tag">인트로</span><span class="s-head-title">개인회생 — 한 줄로 먼저 정리</span></div>
+        <span class="s-time">0:40 ~ 1:10</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"개인회생이 정확히 어떤 제도인지 짧게 먼저 설명해 주시겠어요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            딱 한 줄로 정리하면 이겁니다.<br><br>
+            <div class="pt-box">
+              <strong>내 소득에서 생계비를 빼고 남는 돈으로<br>
+              36개월만 납부하면 — 나머지 빚은 법원이 면책해 주는 제도</strong>
+            </div>
+            빚을 전부 없애는 게 아니에요.<br>
+            <span class="hl">일부만 갚고, 나머지는 탕감받는 채무조정 제도</span>입니다.<br><br>
+            그래서 핵심은 딱 하나입니다 —<br>
+            <strong>"나는 갚을 수 있는 구조인가?"</strong><br><br>
+            이게 되면 개인회생이 가능합니다.<br>
+            지금부터 6가지 탈락 기준으로 확인해 보겠습니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">36개월 납부 → 나머지 면책</div>
+          <div class="kw-list">
+            <div class="kw-item">채무조정 제도</div>
+            <div class="kw-item">일부 갚고 나머지 탕감</div>
+            <div class="kw-item">갚을 수 있는 구조가 핵심</div>
+          </div>
+          <div class="sub-note">✎ 화면: "소득 - 생계비 = 변제금 × 36개월" 도식 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 35초</span><span class="tip">📌 간결하게 — 설명이 아닌 준비 단계</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" data-part="본론 1 — 탈락 기준 1·2번 (면책·재산)">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 03</span><span class="s-part-tag">본론 1</span><span class="s-head-title">탈락 기준 ①② — 5년 제한 / 재산이 더 많은 경우</span></div>
+        <span class="s-time">1:10 ~ 2:20</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"첫 번째, 두 번째 탈락 기준은 어떤 건가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            <strong>첫 번째 탈락 기준 — 최근 5년 안에 면책을 받은 적이 있으신가요?</strong><br><br>
+            개인회생이나 개인파산으로 면책을 받으셨다면,<br>
+            <span class="danger">면책 결정일로부터 5년이 지나야 재신청이 가능</span>합니다.<br><br>
+            단, 중간에 <strong>기각·폐지</strong>됐다면 다릅니다.<br>
+            면책이 실제로 완료된 경우에만 해당해요. 이 부분 꼭 확인하세요.<br><br>
+            <strong>두 번째 탈락 기준 — 재산이 빚보다 많은가요?</strong><br><br>
+            <div class="pt-box">
+              재산: 부동산·자동차·예금·보험 해약환급금·퇴직금 절반 등<br>
+              → 담보대출 제외 후 순자산 계산<br><br>
+              <strong>순자산 &gt; 총 부채 이면 → 개인회생 대상 아님</strong><br>
+              ("그 재산 팔아서 갚으세요"가 법원의 판단)
+            </div>
+            예: 집 3억, 담보대출 2.0억, 빚 5천만 → <span class="danger">순자산 1억 &gt; 빚 5천 → 안 됩니다.</span>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag red">① 면책 5년 미경과</div>
+          <div class="kw-list">
+            <div class="kw-item red">기각·폐지 ≠ 면책</div>
+            <div class="kw-item red">② 순자산 &gt; 빚 → 탈락</div>
+            <div class="kw-item">담보 제외 순자산 계산</div>
+          </div>
+          <div class="sub-note">✎ 화면: 순자산 계산 예시 표 권장<br>✎ 두 기준 모두 해당 없으면 ✅ 통과</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 70초</span><span class="tip">🔍 순자산 계산 예시 — 구체적으로 말하기</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide" data-part="본론 2 — 탈락 기준 3번 (소득 없음)">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 04</span><span class="s-part-tag">본론 2</span><span class="s-head-title">탈락 기준 ③ — 소득이 없는 경우</span></div>
+        <span class="s-time">2:20 ~ 3:20</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"소득 문제가 중요하다고 하던데, 어떤 경우가 탈락인가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            <strong>세 번째 탈락 기준 — 소득이 전혀 없거나, 최저 생계비에도 못 미치는 경우</strong><br><br>
+            개인회생은 일부를 갚는 제도예요. 갚으려면 소득이 있어야 합니다.<br><br>
+            그런데 여기서 많은 분들이 오해하십니다.<br>
+            <span class="hl">"정규직이어야 하나요?" → 아닙니다.</span><br><br>
+            <div class="good-box">
+              알바? 됩니다.<br>
+              쿠팡·배달? 됩니다.<br>
+              3.3% 프리랜서? 됩니다.<br>
+              자영업? 됩니다.<br>
+              <strong>소득의 종류는 상관없습니다 — 핵심은 "매달 반복되는 소득"입니다.</strong>
+            </div>
+            단, 소득이 최저 생계비보다 낮으면 변제금이 남지 않아요.<br>
+            2026년 기준 1인 생계비 154만원 — 이보다 소득이 낮으면 회생이 어렵고,<br>
+            <strong>그분은 개인파산을 먼저 검토하시는 게 맞습니다.</strong>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag red">③ 소득이 없거나 생계비 미달</div>
+          <div class="kw-list">
+            <div class="kw-item green">알바·프리랜서·자영업 OK</div>
+            <div class="kw-item">1인 생계비 154만원(2026)</div>
+            <div class="kw-item red">생계비 미달 → 파산 검토</div>
+          </div>
+          <div class="sub-note">✎ "알바됩니까? 됩니다" 임팩트 있게<br>✎ 화면: 생계비 기준표 자막 삽입 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 60초</span><span class="tip">💚 안심 슬라이드 — 밝고 긍정적 톤으로</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide" data-part="본론 3 — 탈락 기준 4번 (가용소득 없음)">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 05</span><span class="s-part-tag">본론 3 ★핵심</span><span class="s-head-title">탈락 기준 ④ — 생계비 빼고 변제금이 남지 않는 경우</span></div>
+        <span class="s-time">3:20 ~ 4:30</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"소득이 있어도 안 되는 경우가 있나요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            네, 있습니다. 이게 사실 가장 중요한 기준이에요.<br><br>
+            <strong>네 번째 탈락 기준 — 소득에서 생계비를 빼고 나면 변제금이 남지 않는 경우</strong><br><br>
+            예를 들어 월 소득 200만원이면:<br>
+            <div class="cmp-row">
+              <div class="ci green">
+                <div class="ci-lbl">200만원 소득 (1인)</div>
+                <div class="ci-val">200만 - 생계비 154만<br>= <strong>가용소득 46만원</strong><br>→ 월 변제금 46만 × 36개월</div>
+              </div>
+              <div class="ci red">
+                <div class="ci-lbl">100만원 소득 (1인)</div>
+                <div class="ci-val">100만 - 생계비 154만<br>= <strong>마이너스</strong><br>→ 변제금 없음 → 회생 불가</div>
+              </div>
+            </div>
+            법원이 보장해 주는 생계비는 가족 수에 따라 달라집니다:<br>
+            1인 154만 / 2인 250만 / 3인 320만 / 4인 390만 (2026년 기준)<br><br>
+            <span class="hl">여기에 교육비·월세·의료비가 추가 공제될 수 있어요.</span><br>
+            부양가족이 많은 분일수록 생계비가 높아지고, 변제금이 줄어듭니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">소득 - 생계비 = 변제금</div>
+          <div class="kw-list">
+            <div class="kw-item">2026 생계비: 1인 154만</div>
+            <div class="kw-item">2인 250만 / 3인 320만</div>
+            <div class="kw-item red">④ 변제금 = 0 → 탈락</div>
+          </div>
+          <div class="sub-note">✎ 화면: 생계비 기준표 + 계산 공식 자막<br>✎ "변제금 46만원" 수치 강조</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 70초</span><span class="tip">📊 계산 예시 — 구체적 수치로 말하기</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide" data-part="본론 4 — 탈락 기준 5번 (자금 흐름 설명 불가)">
+    <div class="slide-card">
+      <div class="s-head body2">
+        <div class="s-head-left"><span class="s-num">SLIDE 06</span><span class="s-part-tag">본론 4</span><span class="s-head-title">탈락 기준 ⑤ — 최근 돈의 흐름을 설명하기 어려운 경우</span></div>
+        <span class="s-time">4:30 ~ 5:30</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"이건 좀 민감한 부분인데요, 도박이나 사치로 빚이 생겼으면 어떻게 되나요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            이 부분을 오해하시는 분이 정말 많아요.<br><br>
+            <strong>다섯 번째 탈락 기준 — 최근 대출 사용처가 설명이 안 되는 경우</strong><br><br>
+            먼저 확실하게 말씀드릴게요.<br>
+            <span class="good">도박·사치로 빚이 생겼어도, 개인회생 자체는 됩니다.</span><br><br>
+            단, 이런 경우 변제금이 올라갑니다.<br>
+            법원이 "불성실한 자금 사용"으로 판단하면,<br>
+            이미 쓴 돈을 내 재산으로 잡아서 청산가치를 높여요.<br>
+            <span class="danger">그 결과 변제금이 크게 올라갈 수 있습니다.</span><br><br>
+            반면, 이런 경우는 문제되지 않아요:<br>
+            <div class="pt-box">
+              가족 병원비 / 자녀 교육비 / 생활비 / 사업 운영비 / 기존 채무 상환<br>
+              → 다 정당한 사유입니다.
+            </div>
+            핵심 질문은 이겁니다 —<br>
+            <span class="hl">"최근 빌린 돈, 어디 썼는지 설명할 수 있는가?"</span>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag orange">⑤ 자금 사용처 설명 불가</div>
+          <div class="kw-list">
+            <div class="kw-item green">도박이어도 회생 가능</div>
+            <div class="kw-item orange">단, 변제금 올라갈 수 있음</div>
+            <div class="kw-item">병원비·생활비 = 문제 없음</div>
+          </div>
+          <div class="sub-note">✎ "도박이어도 됩니다" — 임팩트 있게 먼저<br>✎ 화면: 문제 사유 vs 정당 사유 비교 자막</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 60초</span><span class="tip">🎯 오해 교정 — 안심 + 현실 균형</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide" data-part="본론 5 — 탈락 기준 6번 (채무 한도 초과)">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 07</span><span class="s-part-tag">본론 5</span><span class="s-head-title">탈락 기준 ⑥ — 채무 금액이 기준을 초과하는 경우</span></div>
+        <span class="s-time">5:30 ~ 6:20</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"빚이 너무 많아도 개인회생이 안 되는 경우가 있나요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            네, 있습니다. 다만 이 기준에 해당하시는 분은 많지 않아요.<br><br>
+            <strong>여섯 번째 탈락 기준 — 채무 총액이 법정 한도를 넘는 경우</strong><br><br>
+            <div class="pt-box">
+              <strong>무담보 채무:</strong> 10억 이하<br>
+              <strong>담보부 채무:</strong> 15억 이하<br><br>
+              → 이 금액을 넘으면 개인회생이 아닌 <strong>일반회생 절차</strong>로 넘어갑니다
+            </div>
+            중요한 포인트가 하나 있어요.<br>
+            이 금액은 원금만이 아니라 <span class="danger">이자·연체료 포함한 총액</span>입니다.<br><br>
+            간당간당하신 분들은 신청서 제출 전에 이자가 더 붙기 전에 빨리 확인하세요.<br><br>
+            그리고 여기서 주의할 점 —<br>
+            <strong>보증서 담보대출은 무담보 채무</strong>로 분류됩니다.<br>
+            내 재산에 담보가 잡힌 게 아니라 보증기관이 보증선 것이기 때문에요.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag red">⑥ 무담보 10억 / 담보 15억 초과</div>
+          <div class="kw-list">
+            <div class="kw-item red">이자·연체료 포함 총액</div>
+            <div class="kw-item">초과 시 → 일반회생</div>
+            <div class="kw-item">보증서 담보 = 무담보로 분류</div>
+          </div>
+          <div class="sub-note">✎ 해당자 거의 없음 → 안심 멘트로 마무리<br>✎ 화면: 10억/15억 한도 자막 명확히</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 50초</span><span class="tip">📌 "대부분 해당 없음" — 안심 멘트 필수</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide" data-part="본론 6 — 리얼 케이스 / 실제 상담">
+    <div class="slide-card">
+      <div class="s-head body3">
+        <div class="s-head-left"><span class="s-num">SLIDE 08</span><span class="s-part-tag">본론 6 ★차별화</span><span class="s-head-title">리얼 케이스 — 실제 상담에서 본 진짜 이야기</span></div>
+        <span class="s-time">6:20 ~ 7:10</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"실제 상담에서 '안 된다'고 생각하셨는데 됐던 케이스가 있으신가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            정말 많습니다. 제가 상담에서 가장 많이 듣는 말이 이거예요.<br><br>
+            <span class="hl">"저 같은 경우도 되나요? 저는 좀 상황이 복잡한데요."</span><br><br>
+            예를 들어, 자영업 하시다가 빚이 생긴 50대 사장님.<br>
+            <strong>월 매출이 들쭉날쭉해서 소득 증명이 어렵다</strong>고 하셨어요.<br>
+            처음엔 본인도 "나는 안 될 것 같다"고 하셨는데 —<br>
+            실제로 평균 소득을 계산해 보니까 <span class="good">변제금이 충분히 나왔고, 인가를 받으셨습니다.</span><br><br>
+            또 한 분은 "도박 빚이 있어서 안 될 것 같다"고 하셨는데,<br>
+            전체 채무 중 도박 관련 비중이 크지 않았고 나머지는 생활형 채무였어요.<br>
+            <span class="good">변제금이 약간 높아졌지만, 개인회생 인가를 받으셨습니다.</span><br><br>
+            <strong>본인이 "안 된다"고 생각하는 것과, 실제로 안 되는 것은 다릅니다.</strong>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag green">생각보다 됩니다</div>
+          <div class="kw-list">
+            <div class="kw-item green">자영업 들쭉날쭉 → 인가</div>
+            <div class="kw-item green">도박 빚 있어도 → 인가</div>
+            <div class="kw-item">내 판단 ≠ 법원 판단</div>
+          </div>
+          <div class="sub-note">✎ 리얼 케이스 — 경쟁사 없는 차별화<br>✎ "제가 직접 상담해보면..." 표현 활용</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 50초</span><span class="tip">💚 희망 슬라이드 — 따뜻하고 확신 있게</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide" data-part="마무리 — 자가진단 체크 + CTA">
+    <div class="slide-card">
+      <div class="s-head close">
+        <div class="s-head-left"><span class="s-num">SLIDE 09</span><span class="s-part-tag">마무리</span><span class="s-head-title">자가진단 정리 + 지금 바로 확인하세요</span></div>
+        <span class="s-time">7:10 ~ 8:00</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"오늘 내용 마지막으로 정리해 주신다면요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            개인회생 탈락 기준 6가지, 정리해드립니다.<br><br>
+            <div class="pt-box">
+              ① 면책 이후 5년이 안 지났는가?<br>
+              ② 재산이 빚보다 더 많은가?<br>
+              ③ 소득이 전혀 없거나 최저 생계비에 못 미치는가?<br>
+              ④ 소득에서 생계비를 빼면 변제금이 남지 않는가?<br>
+              ⑤ 최근 대출 사용처를 설명하기 어려운가?<br>
+              ⑥ 무담보 10억, 담보 15억 한도를 초과했는가?
+            </div>
+            이 6가지 중에서 <strong>해당하는 것이 없다면</strong> —<br>
+            <span class="good">지금 개인회생을 검토해야 할 상황입니다.</span><br><br>
+            하나가 해당된다고 해서 무조건 안 되는 건 아니에요.<br>
+            그 기준이 어떻게 적용되는지, 실제로 어떤 결과가 나오는지 —<br>
+            <span class="hl">그건 직접 계산해봐야 알 수 있습니다.</span><br><br>
+            상담을 망설이고 계셨다면 — 이제 망설임의 이유가 줄어드셨으면 합니다.<br>
+            <strong>리얼로펌은 되는지 먼저 확인해 드립니다.</strong>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag green">해당 없으면 → 가능합니다</div>
+          <div class="kw-list">
+            <div class="kw-item">6가지 체크리스트</div>
+            <div class="kw-item">리얼로펌 무료 상담</div>
+            <div class="kw-item">구독 + 좋아요</div>
+          </div>
+          <div class="sub-note">✎ 화면: 6가지 체크리스트 자막 순차 등장<br>✎ 화면 하단: 전화번호/상담 링크<br>✎ CTA: "된다고 확인해 드린다" — 따뜻하게</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 50초</span><span class="tip">📞 안심 마무리 — "망설임의 이유가 줄어들기를"</span></div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ===== SEO ===== -->
+<div class="section" id="section-html">
+  <div class="sec-title">🔖 제목 · 구성 · SEO · 키워드</div>
+  <div class="sum-grid">
+    <div class="sum-card"><div class="sum-lbl">총 슬라이드</div><div class="sum-val">9장</div><div class="sum-sub">인트로 2 · 본론 6 · 마무리 1</div></div>
+    <div class="sum-card"><div class="sum-lbl">예상 영상 길이</div><div class="sum-val">7~8분</div><div class="sum-sub">자가진단형 + 전환형</div></div>
+    <div class="sum-card"><div class="sum-lbl">핵심 키워드</div><div class="sum-val">자가진단형</div><div class="sum-sub">탈락 기준 6가지</div></div>
+    <div class="sum-card"><div class="sum-lbl">콘텐츠 유형</div><div class="sum-val">전환형</div><div class="sum-sub">자가진단 → 상담 유도</div></div>
+  </div>
+  <div class="plan-card full">
+    <div class="card-label">📋 썸네일 &amp; 제목 후보</div>
+    <table class="comp-table" style="margin-top:10px;">
+      <thead><tr><th style="text-align:center;">구분</th><th style="text-align:center;">안</th><th style="text-align:center;">전략 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="row-label">제목 1안 ★추천</td><td><strong>나도 개인회생 될까? — 탈락 기준 6가지로 바로 확인하세요</strong></td><td>역방향 구조. "탈락 기준"이라는 새로운 프레임. 즉시 행동 유도.</td></tr>
+        <tr><td class="row-label">제목 2안</td><td><strong>개인회생 신청자격, 안 되는 경우부터 빼보겠습니다 — 6가지</strong></td><td>역발상 구조 명확. 김민성 방식 리얼 버전.</td></tr>
+        <tr><td class="row-label">제목 3안</td><td><strong>알바·프리랜서·자영업도 됩니다 — 개인회생 자격 6가지 체크리스트</strong></td><td>직업 유형 직접 언급 → 광범위 타겟 확보.</td></tr>
+        <tr><td class="row-label">썸네일 1안 ★추천</td><td>"나도 되나요?" + 체크리스트 6가지 + 변호사 정면 컷</td><td>불안 공감 + 자가진단 구조 시각화</td></tr>
+        <tr><td class="row-label">썸네일 2안</td><td>"탈락 기준 6가지" + 체크마크 시각화</td><td>자가진단 도구 느낌 — 정보형 CTR 유리</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="plan-card full" style="margin-top:20px;">
+    <div class="card-label">🔖 해시태그 &amp; SEO 설명</div>
+    <p style="margin-top:8px;font-size:15px;line-height:2.2;color:#444;">
+      <strong>#개인회생신청자격 #개인회생자격 #개인회생되나요 #개인회생자가진단 #개인회생조건 #개인회생알바 #개인회생자영업 #개인회생프리랜서 #부산개인회생 #채무탈출 #빚탕감 #리얼로펌</strong>
+    </p>
+    <p style="margin-top:10px;font-size:14px;color:var(--muted);">
+      📝 영상 설명란: 개인회생 신청자격이 되는지 궁금하신 분들을 위한 영상입니다. 탈락 기준 6가지를 먼저 확인하세요. 면책 5년 제한, 재산 초과, 소득 없음, 가용소득 부족, 자금 흐름 문제, 채무 한도 초과 — 이 6가지 해당 사항이 없다면 개인회생이 가능합니다. 알바·프리랜서·자영업 모두 됩니다. 리얼로펌 이창희 변호사가 직접 알려드립니다. 무료 상담: <a href="https://smileagain4u.com/#home">https://smileagain4u.com</a>
+    </p>
+  </div>
+  <div class="code-block">
+<span class="hc">&lt;!-- 리얼로펌 디지털허브 게시용 HTML (12편) --&gt;</span>
+<span class="ht">&lt;article</span> <span class="ha">class</span>=<span class="hv">"reallawfirm-post ep12"</span><span class="ht">&gt;</span>
+  <span class="ht">&lt;h1&gt;</span>나도 개인회생 될까? — 탈락 기준 6가지로 바로 확인하세요<span class="ht">&lt;/h1&gt;</span>
+  <span class="ht">&lt;section&gt;</span>
+    <span class="ht">&lt;h2&gt;</span>개인회생 탈락 기준 6가지<span class="ht">&lt;/h2&gt;</span>
+    <span class="ht">&lt;ul&gt;</span>
+      <span class="ht">&lt;li&gt;</span>① 면책 이후 5년이 안 지났는가<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>② 재산이 빚보다 더 많은가<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>③ 소득이 없거나 최저 생계비에 못 미치는가<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>④ 생계비 빼고 변제금이 남지 않는가<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>⑤ 최근 대출 사용처를 설명하기 어려운가<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>⑥ 무담보 10억 / 담보 15억 한도를 초과했는가<span class="ht">&lt;/li&gt;</span>
+    <span class="ht">&lt;/ul&gt;</span>
+    <span class="ht">&lt;p&gt;</span>6가지 해당 사항 없으면 개인회생 가능합니다. 알바·프리랜서·자영업 모두 됩니다. 리얼로펌에서 확인해 드립니다.<span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/section&gt;</span>
+<span class="ht">&lt;/article&gt;</span>
+  </div>
+</div>
+
+<script>
+function showTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='script'){init();}
+}
+let cur=0;const slides=[];const parts=[];
+function init(){
+  document.querySelectorAll('.slide').forEach((s,i)=>{slides[i]=s;parts[i]=s.dataset.part||'';});
+  buildDots();goTo(0);
+}
+function buildDots(){
+  const c=document.getElementById('dot-container');c.innerHTML='';
+  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='sc-dot';d.onclick=()=>goTo(i);c.appendChild(d);});
+}
+function goTo(n){
+  slides.forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sc-dot').forEach(d=>d.classList.remove('active'));
+  slides[n].classList.add('active');
+  document.querySelectorAll('.sc-dot')[n].classList.add('active');
+  document.getElementById('cur-num').textContent=n+1;
+  document.getElementById('cur-part').textContent=parts[n];
+  document.getElementById('btn-prev').disabled=(n===0);
+  document.getElementById('btn-next').disabled=(n===slides.length-1);
+  cur=n;
+}
+function moveSlide(dir){const next=cur+dir;if(next>=0&&next<slides.length)goTo(next);}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('section-script').classList.contains('active')){
+    if(e.key==='ArrowRight')moveSlide(1);if(e.key==='ArrowLeft')moveSlide(-1);
+  }
+});
+window.onload=init;
+</script>
+</body>
+</html>
